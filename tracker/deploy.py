@@ -29,7 +29,19 @@ DEPLOY_MACHINE = "afu-delta"
 #: Standalone (native Windows / NEWSTRACKER_HOME) installs: publishing is an
 #: opt-in setting with its own project, not tied to a Common machine name.
 STANDALONE = settings.home() is not None
-COMMON_LOCAL = Path("/mnt/d/Claude/Common/repo/tools/common-env/common_local.py")
+#: Common's localisation resolver. Common moved from /mnt/d to the WSL ext4 tree
+#: (2026-11-29); the old location is kept only as a fallback for machines not yet
+#: converted. No environment override: machine_name gates deploy, and a gate's
+#: spec must not be suppliable by the caller (Common STANDARD §10.1, §14.2).
+COMMON_LOCAL_CANDIDATES = (
+    Path("/opt/common/repo/tools/common-env/common_local.py"),
+    Path("/mnt/d/Claude/Common/repo/tools/common-env/common_local.py"),
+)
+
+
+def common_local() -> Path | None:
+    """The first existing Common resolver, or None when no candidate exists."""
+    return next((p for p in COMMON_LOCAL_CANDIDATES if p.is_file()), None)
 
 
 class DeployError(RuntimeError):
@@ -155,8 +167,11 @@ def login_status(timeout: float = 30) -> str:
 
 def machine_name() -> str | None:
     """Common's machine_name from %USERPROFILE%\\.common.local.json, or None."""
+    resolver = common_local()
+    if resolver is None:
+        return None
     try:
-        path = subprocess.run(["python3", str(COMMON_LOCAL), "--path"], capture_output=True,
+        path = subprocess.run(["python3", str(resolver), "--path"], capture_output=True,
                               text=True, timeout=30, check=True).stdout.strip()
         return json.loads(Path(path).read_text(encoding="utf-8")).get("machine_name")
     except (OSError, ValueError, subprocess.SubprocessError):
