@@ -76,10 +76,11 @@ def doctor_cmd(cs, *, posix: bool | None = None, distro: str | None = None) -> l
 
 def _run_doctor(cs: Path) -> dict:
     """Run doctor and return its JSON; raise RuntimeError on any failure."""
-    cwd = "/mnt/c" if os.name != "nt" and Path("/mnt/c").is_dir() else None
+    # No cwd override: never stat or chdir into the /mnt/c root (user rule
+    # 2026-12-01: no whole-/mnt/c operations; they trigger drvfs EIO).
     try:
         proc = subprocess.run(doctor_cmd(cs), capture_output=True, text=True,
-                              timeout=DOCTOR_TIMEOUT, cwd=cwd)
+                              timeout=DOCTOR_TIMEOUT)
     except (OSError, subprocess.SubprocessError) as exc:
         raise RuntimeError(f"cs.py doctor 無法執行：{exc}") from exc
     try:
