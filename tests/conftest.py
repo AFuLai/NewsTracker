@@ -42,6 +42,18 @@ def _never_deploy(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _never_start_common_chrome(monkeypatch):
+    """No test may run Common's real `cs.py doctor` (it starts a Chrome): tests
+    that need it replace _run_doctor themselves."""
+    import tracker.cdp_common as cc
+
+    def refuse(cs):
+        raise RuntimeError("cs.py doctor is disabled under test")
+    monkeypatch.setattr(cc, "_run_doctor", refuse)
+    monkeypatch.setattr(cc, "_cached", None)
+
+
+@pytest.fixture(autouse=True)
 def _isolate_snapshots(tmp_path, monkeypatch):
     """DB snapshots from tests land in the per-test temp dir, never state/backups/."""
     import tracker.snapshot as snap

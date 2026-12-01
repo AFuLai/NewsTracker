@@ -212,7 +212,13 @@ def _candidate_cdp_bases() -> list[str]:
 
 
 def find_browser(timeout: float = 2.0) -> str | None:
-    """Return the reachable CDP base URL of a debug Chrome, or None."""
+    """Return the reachable CDP base URL of a debug Chrome, or None.
+
+    With a Common checkout the answer is Common's (cdp_common: NewsTracker's
+    own Chrome via `cs.py doctor`), and no port is probed here."""
+    from . import cdp_common
+    if cdp_common.common_cs() is not None:
+        return cdp_common.endpoint()
     for base in _candidate_cdp_bases():
         try:
             if httpx.get(f"{base}/json/version", timeout=timeout).status_code == 200:
@@ -220,6 +226,12 @@ def find_browser(timeout: float = 2.0) -> str | None:
         except Exception:
             continue
     return None
+
+
+def _may_self_launch() -> bool:
+    """The program starts its own Chrome only on native Windows without Common."""
+    from . import cdp_common
+    return os.name == "nt" and cdp_common.common_cs() is None
 
 
 def ensure_browser(*, interactive: bool = True, console=None) -> str | None:
@@ -231,7 +243,14 @@ def ensure_browser(*, interactive: bool = True, console=None) -> str | None:
     base = find_browser()
     if base:
         return base
-    if os.name == "nt":
+    from . import cdp_common
+    if cdp_common.common_cs() is not None:
+        # Common owns this Chrome; a failing doctor is reported, never worked
+        # around by starting one ourselves (ruling 20261201080408).
+        msg = f"Common 的 Chrome（cs.py doctor --project {cdp_common.PROJECT}）無法使用：{cdp_common.last_error}"
+        _say(f"\n[yellow]{msg}[/yellow]" if console else msg)
+        return None
+    if _may_self_launch():
         from .chrome import launch
         base = launch(None)
         if base:

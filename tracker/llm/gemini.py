@@ -39,6 +39,14 @@ def _cdp_url() -> str:
     env = os.environ.get("TRACKER_CDP_URL")
     if env:
         return env
+    from .. import cdp_common
+    if cdp_common.common_cs() is not None:
+        # Registered with Common (NewsTracker = 9430): only that Chrome, never
+        # the shared 9999 one (ruling 20261201080408).
+        base = cdp_common.endpoint()
+        if not base:
+            raise GeminiError(f"Common 的 Chrome 無法使用：{cdp_common.last_error}")
+        return base
     try:
         from ..preflight import find_browser
         base = find_browser()
@@ -238,8 +246,14 @@ def ask(prompt, *, timeout_ms=120000, model=None, page_load_timeout_ms=25000,
 
 
 def available() -> bool:
-    """True if a debug Chrome is reachable (so Gemini can be the default)."""
+    """True if a debug Chrome is reachable (so Gemini can be the default).
+
+    With Common the Chrome is started on demand by `cs.py doctor`, so its
+    presence is enough: checking must not start (or keep alive) a Chrome."""
     try:
+        from .. import cdp_common
+        if cdp_common.common_cs() is not None:
+            return True
         from ..preflight import find_browser
         return find_browser() is not None
     except Exception:

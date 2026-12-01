@@ -16,6 +16,15 @@
 <h1>Tracker ChangeLog</h1>
 <p class="meta">本檔由 <code>tracker pack</code> 自動維護；每次打包前由本地 ollama 生成版本重點並 prepend 於下方。</p>
 <!-- CHANGELOG_INSERTION_POINT -->
+<section class="release" id="v2.35">
+  <h2>v2.35 — 2026-12-01</h2>
+<ul>
+    <li><strong>瀏覽器改用 Common 的專案 Chrome：</strong>有 Common 的電腦上，需要瀏覽器的來源與 Gemini 改用 NewsTracker 自己登記的 Chrome（port 9430，設定檔在 <code>D:\WSL\chrome-profiles\NewsTracker</code>），由 Common 的 <code>cs.py doctor</code> 按需開啟、閒置 10 分鐘自動關閉；程式不再自己開 Chrome，也不再用共用的 9999。那顆 Chrome 起不來時，本輪略過需要瀏覽器的來源並顯示原因。第一次使用 Gemini 前，需在那個 Chrome 視窗登入 Google 一次。</li>
+    <li><strong>沒有 Common 的電腦：</strong>行為不變，仍用程式自己的 Chrome（預設 port 9333）。</li>
+    <li><strong>關閉硬體加速：</strong>程式自己開的 Chrome 一律關閉硬體加速。</li>
+    <li><strong>發布修正：</strong>Common 搬到新位置後，發布前的機器檢查改從新位置讀取，避免發布機被誤判為其他機器而拒絕發布。</li>
+</ul>
+</section>
 <section class="release" id="v2.34">
   <h2>v2.34 — 2026-11-26</h2>
 <ul>
