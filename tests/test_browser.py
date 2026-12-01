@@ -36,6 +36,23 @@ def test_ensure_browser_not_found_noninteractive(monkeypatch):
     assert preflight.ensure_browser(interactive=False) is None
 
 
+def test_program_chrome_starts_with_hardware_acceleration_off(tmp_path):
+    # Common CDP notice 20261201080408: every Chrome a tool starts itself carries
+    # --disable-gpu (user: 「chrome加速一律關閉」).
+    from tracker.chrome import launch_args
+    args = launch_args(tmp_path / "chrome.exe", port=9333, profile=tmp_path / "p", url=None)
+    assert "--disable-gpu" in args
+    assert "--disable-gpu-compositing" in args
+
+
+def test_wsl_layout_uses_the_shared_chrome_and_never_starts_one(monkeypatch):
+    # Unregistered projects keep the shared 9999 Chrome (same notice); on the WSL
+    # layout NewsTracker only looks for it.
+    from tracker import settings
+    monkeypatch.setattr(settings, "home", lambda: None)
+    assert preflight._cdp_port() == 9999
+
+
 def test_candidate_cdp_bases_includes_localhost_and_host():
     bases = preflight._candidate_cdp_bases()
     assert any("localhost:9999" in b for b in bases)

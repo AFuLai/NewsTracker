@@ -43,7 +43,10 @@ def find_chrome(configured: str = "") -> Path | None:
 
 def launch_args(chrome: Path, *, port: int, profile: Path, url: str | None) -> list[str]:
     args = [str(chrome), f"--remote-debugging-port={port}", f"--user-data-dir={profile}",
-            "--no-first-run", "--no-default-browser-check"]
+            "--no-first-run", "--no-default-browser-check",
+            # Hardware acceleration off for every Chrome a tool starts (Common
+            # notice 20261201080408; user: 「chrome加速一律關閉」).
+            "--disable-gpu", "--disable-gpu-compositing"]
     if url:
         args += ["--new-window", url]
     return args
