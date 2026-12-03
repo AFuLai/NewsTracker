@@ -102,5 +102,5 @@ if (-not $NoShortcuts) {
 Write-Host ""
 Write-Host "Next:" -ForegroundColor Cyan
 Write-Host "  1. Open 'NewsTracker Console' (or run NewsTracker.cmd)."
-Write-Host "  2. In 'LLM endpoints' add your LAN ollama host, e.g. http://10.139.180.22:11434."
+Write-Host "  2. In 'LLM endpoints' add your LAN ollama host, e.g. http://10.139.6.141:11434."
 Write-Host "  3. In 'Local settings' set the html output folder, schedule and (optionally) Firebase."

@@ -12,8 +12,8 @@ import tracker.ollama_hosts as hosts
 import tracker.preflight as pf
 from tracker.web_dashboard import _apply_control
 
-R1 = "http://10.139.180.21:11434"
-R2 = "http://10.139.180.22:11434"
+R1 = "http://10.139.6.141:11434"
+R2 = "http://192.0.2.22:11434"
 LOCAL = "http://localhost:11434"
 
 
@@ -53,7 +53,7 @@ def test_a_healthy_remote_is_pinned(monkeypatch):
     # order must not quietly put them back on the first.
     assert ok is True
     assert hosts.selected() == R2
-    assert "10.139.180.22:11434" in msg
+    assert "192.0.2.22:11434" in msg
 
 
 def test_a_dead_remote_is_refused_and_not_started(monkeypatch):

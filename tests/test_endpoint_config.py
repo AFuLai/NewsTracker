@@ -13,8 +13,8 @@ import pytest
 import tracker.ollama_hosts as hosts
 from tracker.web_dashboard import _apply_control
 
-R1 = "http://10.139.180.21:11434"
-R2 = "http://10.139.180.22:11434"
+R1 = "http://10.139.6.141:11434"
+R2 = "http://192.0.2.22:11434"
 LOCAL = "http://localhost:11434"
 
 
@@ -98,7 +98,7 @@ def test_add_refuses_a_duplicate():
 
 
 def test_add_refuses_a_non_url():
-    for bad in ("", "10.139.180.21:11434", "ftp://x", "http://"):
+    for bad in ("", "10.139.6.141:11434", "ftp://x", "http://"):
         ok, msg = hosts.add_endpoint(bad)
         assert ok is False, bad
     assert not hosts.CONFIG_PATH.exists()
@@ -219,19 +219,19 @@ def test_control_routes_add_and_remove():
 
 def test_a_labelled_endpoint_shows_its_machine_name():
     hosts.CONFIG_PATH.write_text(json.dumps(
-        {"urls": [LOCAL, R1], "labels": {R1: "TWTY3PC1875"}}), "utf-8")
-    assert hosts.label(R1) == "TWTY3PC1875 (10.139.180.21:11434)"
+        {"urls": [LOCAL, R1], "labels": {R1: "GPUHOST"}}), "utf-8")
+    assert hosts.label(R1) == "GPUHOST (10.139.6.141:11434)"
     assert hosts.label(LOCAL) == "local"
-    assert hosts.label(R2) == "10.139.180.22:11434"
+    assert hosts.label(R2) == "192.0.2.22:11434"
 
 
 def test_editing_the_list_keeps_the_labels(monkeypatch):
     hosts.CONFIG_PATH.write_text(json.dumps(
-        {"urls": [LOCAL, R1], "labels": {R1: "TWTY3PC1875"}}), "utf-8")
+        {"urls": [LOCAL, R1], "labels": {R1: "GPUHOST"}}), "utf-8")
     assert hosts.add_endpoint(R2)[0] is True
     _healthy(monkeypatch, lambda u: True)
     assert hosts.use(R1)[0] is True
-    assert _read()["labels"] == {R1: "TWTY3PC1875"}
+    assert _read()["labels"] == {R1: "GPUHOST"}
 
 
 # -- remote policy in the file -----------------------------------------------

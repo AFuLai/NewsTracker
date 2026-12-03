@@ -122,7 +122,8 @@ faster; measured 2026-08-19 on translate, same articles:
 | TWTY3PC1875 `10.139.180.21` | 2.16 s/call | 1.61 s/article |
 | TWTY3PC1876 `10.139.180.22` | 2.34 s/call | 1.62 s/article |
 
-Neither remote gets faster past 4 concurrent calls. Full numbers and method:
+Neither remote gets faster past 4 concurrent calls. (Historical: both hosts were
+retired on 2026-12-03 and replaced by one new host, `10.139.6.141`; not yet benchmarked.) Full numbers and method:
 `ops/phase0/ACCEPTANCE.md`.
 
 **Off unless configured.** With nothing configured the pipeline uses the
@@ -147,7 +148,7 @@ The list comes from, in precedence order:
 
 ```bash
 # priority order; the first endpoint that answers /api/tags carries the run
-export TRACKER_OLLAMA_URLS=http://10.139.180.21:11434,http://10.139.180.22:11434,http://localhost:11434
+export TRACKER_OLLAMA_URLS=http://10.139.6.141:11434,http://localhost:11434
 
 # those are machines other people use — bound what we take
 export TRACKER_OLLAMA_REMOTE_WINDOW=18:00-08:00   # outside it, remotes are skipped
@@ -155,7 +156,7 @@ export TRACKER_OLLAMA_REMOTE_CONCURRENCY=4        # in-flight calls against a re
 ```
 
 Selection happens once per run, in preflight, and the run report names the
-endpoint that served it (`| via 10.139.180.21:11434`) so two runs on different
+endpoint that served it (`| via 10.139.6.141:11434`) so two runs on different
 hardware are never compared as if they were the same. A request that cannot be
 **delivered** (refused connection, host gone) demotes that endpoint and retries
 once on the next one, counted as `endpoint_failover`; a slow or unhappy answer

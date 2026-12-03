@@ -216,7 +216,7 @@ class RunReport:
         return f" | call {' '.join(parts)}" if parts else ""
 
     def _endpoint(self) -> str:
-        """` | via 10.139.180.21:11434` — silent for an ordinary local run, so
+        """` | via 10.139.6.141:11434` — silent for an ordinary local run, so
         the line only grows when something about it needs explaining."""
         if not self.ollama_endpoint or self.ollama_endpoint == "local":
             return ""

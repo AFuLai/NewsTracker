@@ -12,8 +12,8 @@ import pytest
 
 import tracker.ollama_hosts as hosts
 
-R1 = "http://10.139.180.21:11434"
-R2 = "http://10.139.180.22:11434"
+R1 = "http://10.139.6.141:11434"
+R2 = "http://192.0.2.22:11434"
 LOCAL = "http://localhost:11434"
 
 
@@ -50,7 +50,7 @@ def test_is_local_and_label():
     assert hosts.is_local(LOCAL) and hosts.is_local("http://127.0.0.1:11434")
     assert not hosts.is_local(R1)
     assert hosts.label(LOCAL) == "local"
-    assert hosts.label(R1) == "10.139.180.21:11434"
+    assert hosts.label(R1) == "10.139.6.141:11434"
 
 
 # -- the time window ---------------------------------------------------------

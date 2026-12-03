@@ -40,7 +40,7 @@ Those remotes are other people's machines. Two levers bound what we take:
 
 Example:
 
-    TRACKER_OLLAMA_URLS=http://10.139.180.21:11434,http://10.139.180.22:11434,http://localhost:11434
+    TRACKER_OLLAMA_URLS=http://10.139.6.141:11434,http://localhost:11434
     TRACKER_OLLAMA_REMOTE_WINDOW=18:00-08:00
 """
 from __future__ import annotations
@@ -153,9 +153,10 @@ def remember_llm(**values) -> None:
 #: default, so a fresh machine works without touching the endpoint panel.
 #: Only applies while endpoints.json names no `urls` of its own; the WSL layout
 #: keeps the opt-in behaviour described in the module docstring.
-BUILTIN_URLS = ["http://10.139.180.22:11434", "http://10.139.180.21:11434"]
-BUILTIN_LABELS = {"http://10.139.180.21:11434": "TWTY3PC1875",
-                  "http://10.139.180.22:11434": "TWTY3PC1876"}
+#: 2026-12-03: the two old hosts (10.139.180.21 TWTY3PC1875, 10.139.180.22
+#: TWTY3PC1876) were retired and merged into one new host (user ruling).
+BUILTIN_URLS = ["http://10.139.6.141:11434"]
+BUILTIN_LABELS: dict[str, str] = {}
 
 
 def _standalone() -> bool:
@@ -200,7 +201,7 @@ def is_local(url: str) -> bool:
 
 
 def label(url: str) -> str:
-    """`local` / `TWTY3PC1875 (10.139.180.21:11434)` / `10.139.180.21:11434`
+    """`local` / `NAME (10.139.6.141:11434)` / `10.139.6.141:11434`
     — what a log line and the picker should say. A machine name comes from the
     config file's `labels` map; the address stays alongside it because the
     name is a courtesy and the address is the fact."""

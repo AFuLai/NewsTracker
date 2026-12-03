@@ -91,9 +91,9 @@ def test_standalone_llm_defaults(home, monkeypatch):
     monkeypatch.delenv("TRACKER_LLM_BACKEND", raising=False)
     monkeypatch.setattr(h, "CONFIG_PATH", home / "endpoints.json")
     assert h.endpoints() == h.BUILTIN_URLS + [h.LOCAL_URL]
-    assert h.endpoints()[0] == "http://10.139.180.22:11434"
+    assert h.endpoints()[0] == "http://10.139.6.141:11434"
     assert h.remote_concurrency() == 20
-    assert h.label("http://10.139.180.21:11434").startswith("TWTY3PC1875")
+    assert h.label("http://10.139.6.141:11434") == "10.139.6.141:11434"
     assert llm.resolve_default_backend() == "ollama"
 
 

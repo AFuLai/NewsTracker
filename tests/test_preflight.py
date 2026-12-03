@@ -13,7 +13,7 @@ import subprocess
 import tracker.ollama_hosts as hosts
 import tracker.preflight as pf
 
-REMOTE = "http://10.139.180.21:11434"
+REMOTE = "http://10.139.6.141:11434"
 LOCAL = "http://localhost:11434"
 
 

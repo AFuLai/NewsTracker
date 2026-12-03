@@ -411,7 +411,7 @@ def _local_control(action: str, cmd: dict) -> tuple[bool, str]:
 
 def _apply_control(controller, cmd: dict, cra_job=None, reporter=None) -> tuple[bool, str]:
     """Apply one command. Returns (ok, message) — the message is what the page
-    shows the user, and endpoint selection needs one: "10.139.180.21 is not
+    shows the user, and endpoint selection needs one: "10.139.6.141 is not
     answering" and "the remote window is closed" are different refusals, and a
     bare red X makes the user guess which."""
     action = cmd.get("cmd")
